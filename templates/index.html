@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction - Bangalore</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🏠</div>
+                <div class="logo-text">
+                    <h1>House Price Predictor</h1>
+                    <p>Bangalore Real Estate Intelligence</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="prediction-card glass-card">
+                <div class="card-header">
+                    <h2>Predict Your Property Value</h2>
+                    <p>Enter property details to get an instant price estimate</p>
+                </div>
+
+                <form id="predictionForm" class="prediction-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="area_type">
+                                <span class="label-icon">📐</span>
+                                Area Type
+                            </label>
+                            <select id="area_type" name="area_type" required>
+                                <option value="">Select area type</option>
+                                <option value="Super built-up  Area">Super Built-up Area</option>
+                                <option value="Plot  Area">Plot Area</option>
+                                <option value="Built-up  Area">Built-up Area</option>
+                                <option value="Carpet  Area">Carpet Area</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="size">
+                                <span class="label-icon">🏡</span>
+                                Property Size
+                            </label>
+                            <select id="size" name="size" required>
+                                <option value="">Select BHK</option>
+                                <option value="1 BHK">1 BHK</option>
+                                <option value="2 BHK">2 BHK</option>
+                                <option value="3 BHK">3 BHK</option>
+                                <option value="4 BHK">4 BHK</option>
+                                <option value="5 BHK">5 BHK</option>
+                                <option value="6 BHK">6 BHK</option>
+                                <option value="1 Bedroom">1 Bedroom</option>
+                                <option value="2 Bedroom">2 Bedroom</option>
+                                <option value="3 Bedroom">3 Bedroom</option>
+                                <option value="4 Bedroom">4 Bedroom</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">
+                                <span class="label-icon">📍</span>
+                                Location
+                            </label>
+                            <input type="text" id="location" name="location" placeholder="e.g., Electronic City, Whitefield" required list="locations">
+                            <datalist id="locations">
+                                <option value="Electronic City">
+                                <option value="Whitefield">
+                                <option value="Marathahalli">
+                                <option value="Sarjapur Road">
+                                <option value="Hebbal">
+                                <option value="HSR Layout">
+                                <option value="Koramangala">
+                                <option value="Bannerghatta Road">
+                                <option value="Yelahanka">
+                                <option value="JP Nagar">
+                            </datalist>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="total_sqft">
+                                <span class="label-icon">📏</span>
+                                Total Area (Sq Ft)
+                            </label>
+                            <input type="number" id="total_sqft" name="total_sqft" placeholder="e.g., 1200" min="100" step="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bath">
+                                <span class="label-icon">🚿</span>
+                                Bathrooms
+                            </label>
+                            <select id="bath" name="bath" required>
+                                <option value="">Select</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6+</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="balcony">
+                                <span class="label-icon">🌿</span>
+                                Balconies
+                            </label>
+                            <select id="balcony" name="balcony" required>
+                                <option value="">Select</option>
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4+</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span class="btn-text">Predict Price</span>
+                        <span class="btn-icon">✨</span>
+                    </button>
+                </form>
+
+                <div id="loadingSpinner" class="loading-spinner hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing property data...</p>
+                </div>
+
+                <div id="resultSection" class="result-section hidden">
+                    <div class="result-card">
+                        <div class="result-header">
+                            <div class="success-icon">✓</div>
+                            <h3>Estimated Price</h3>
+                        </div>
+                        <div class="result-price">
+                            <span class="currency">₹</span>
+                            <span id="predictedPrice" class="price-value">--</span>
+                            <span class="price-unit">Lakhs</span>
+                        </div>
+                        <div class="result-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Location:</span>
+                                <span id="resultLocation" class="detail-value">--</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Size:</span>
+                                <span id="resultSize" class="detail-value">--</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Area:</span>
+                                <span id="resultArea" class="detail-value">--</span>
+                            </div>
+                        </div>
+                        <button onclick="resetForm()" class="reset-btn">Predict Another Property</button>
+                    </div>
+                </div>
+
+                <div id="errorSection" class="error-section hidden">
+                    <div class="error-card">
+                        <div class="error-icon">⚠️</div>
+                        <h3>Prediction Error</h3>
+                        <p id="errorMessage">Something went wrong. Please try again.</p>
+                        <button onclick="resetForm()" class="reset-btn">Try Again</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by Machine Learning • Data-driven Predictions</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
