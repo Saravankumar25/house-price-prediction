@@ -124,3 +124,4 @@ Created with ❤️ using Flask and modern web technologies.
 ---
 
 **Note**: This is a demonstration project. Prices are estimated using a formula-based approach and should not be used for actual real estate decisions.
+"# house-price-prediction" 
